@@ -289,6 +289,10 @@ a{color:inherit}
   .live{padding:5px 10px;font-size:11px}
   .crew{width:100%;overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px;scrollbar-width:none}
   .crew::-webkit-scrollbar{display:none}
+  /* 6인 체제: 390px에서도 6개 칩이 한 줄에 보이도록 축소(스크롤은 유지) */
+  .crew{gap:3px}
+  .crew li{padding:4px 7px 4px 5px;font-size:11px;gap:3px}
+  .crew .dot{width:14px;height:14px;font-size:8.5px}
   .layout{padding:4px 12px 0}
   .deck{padding:11px;border-radius:20px}
   .deck-head{margin-bottom:8px}
