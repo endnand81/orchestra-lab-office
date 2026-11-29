@@ -29,7 +29,9 @@
     { id: 'quill', name: '펜촉', short: '펜촉', role: '집필 · 문장', letter: '펜',
       color: '#efa03c', color2: '#dc8a25', dark: '#8a4d10', accent: '#fff3d6' },
     { id: 'score', name: '스코어', short: '스코어', role: '검증 · 구현', letter: '스',
-      color: '#9b7bf0', color2: '#8460e0', dark: '#4a2f8c', accent: '#8fe6c8' }
+      color: '#9b7bf0', color2: '#8460e0', dark: '#4a2f8c', accent: '#8fe6c8' },
+    { id: 'muse', name: '뮤즈', short: '뮤즈', role: '수집 · 운영', letter: '뮤',
+      color: '#2fa9a0', color2: '#1f8d85', dark: '#0f5a55', accent: '#ffe08a' }
   ];
   var BY_ID = {};
   MEMBERS.forEach(function (m) { BY_ID[m.id] = m; });
@@ -51,33 +53,38 @@
   var SPOTS = {
     work: {
       pickle: { x: 120, y: 116, zone: 'office' },
-      atlas:  { x: 250, y: 326, zone: 'desk' },
-      quill:  { x: 500, y: 326, zone: 'desk' },
-      score:  { x: 750, y: 326, zone: 'desk' }
+      atlas:  { x: 225, y: 326, zone: 'desk' },
+      quill:  { x: 425, y: 326, zone: 'desk' },
+      score:  { x: 625, y: 326, zone: 'desk' },
+      muse:   { x: 825, y: 326, zone: 'desk' }
     },
     meeting: {
       pickle: { x: 412, y: 86,  zone: 'meeting' },
       atlas:  { x: 580, y: 86,  zone: 'meeting' },
       quill:  { x: 580, y: 190, zone: 'meeting' },
-      score:  { x: 412, y: 190, zone: 'meeting' }
+      score:  { x: 412, y: 190, zone: 'meeting' },
+      muse:   { x: 634, y: 146, zone: 'meeting' }
     },
     cafe: {
-      pickle: { x: 62,  y: 530, zone: 'cafe' },
-      atlas:  { x: 118, y: 530, zone: 'cafe' },
-      quill:  { x: 174, y: 530, zone: 'cafe' },
-      score:  { x: 230, y: 530, zone: 'cafe' }
+      pickle: { x: 54,  y: 530, zone: 'cafe' },
+      atlas:  { x: 100, y: 530, zone: 'cafe' },
+      quill:  { x: 146, y: 530, zone: 'cafe' },
+      score:  { x: 192, y: 530, zone: 'cafe' },
+      muse:   { x: 238, y: 530, zone: 'cafe' }
     },
     studio: {
       pickle: { x: 776, y: 110, zone: 'studio' },
       atlas:  { x: 884, y: 110, zone: 'studio' },
       quill:  { x: 940, y: 172, zone: 'studio' },
-      score:  { x: 742, y: 186, zone: 'studio' }
+      score:  { x: 742, y: 186, zone: 'studio' },
+      muse:   { x: 822, y: 186, zone: 'studio' }
     },
     lounge: {
-      pickle: { x: 800, y: 600, zone: 'lounge' },
-      atlas:  { x: 868, y: 600, zone: 'lounge' },
-      quill:  { x: 936, y: 600, zone: 'lounge' },
-      score:  { x: 786, y: 526, zone: 'lounge' }
+      pickle: { x: 790, y: 600, zone: 'lounge' },
+      atlas:  { x: 848, y: 600, zone: 'lounge' },
+      quill:  { x: 906, y: 600, zone: 'lounge' },
+      score:  { x: 786, y: 526, zone: 'lounge' },
+      muse:   { x: 952, y: 596, zone: 'lounge' }
     }
   };
 
@@ -114,9 +121,10 @@
     block(190, 52, 22, 22);         // 화분
     block(404, 106, 184, 68);       // 회의 테이블
     block(748, 124, 168, 46);       // 스튜디오 책상
-    block(165, 330, 170, 70);       // 오픈 데스크 1
-    block(415, 330, 170, 70);       // 오픈 데스크 2
-    block(665, 330, 170, 70);       // 오픈 데스크 3
+    block(150, 330, 150, 70);       // 오픈 데스크 1 (아틀라스)
+    block(350, 330, 150, 70);       // 오픈 데스크 2 (펜촉)
+    block(550, 330, 150, 70);       // 오픈 데스크 3 (스코어)
+    block(750, 330, 150, 70);       // 오픈 데스크 4 (뮤즈)
     block(40, 476, 190, 32);        // 카페 카운터
     block(204, 552, 34, 46);        // 냉장고
     block(786, 538, 140, 42);       // 소파
@@ -486,7 +494,7 @@
       mug(g, 440, 112, .9, '#efe0c8');
       plant(g, 496, 122, .55);
 
-      chair(g, 412, 86); chair(g, 580, 86); chair(g, 580, 190); chair(g, 412, 190);
+      chair(g, 412, 86); chair(g, 580, 86); chair(g, 580, 190); chair(g, 412, 190); chair(g, 634, 146);
       label(g, r.x + 12, r.y + 64, '오케스트라 회의실');
     })();
 
@@ -525,21 +533,22 @@
 
     /* ── 오픈 작업실 데스크 3개 ── */
     var desks = [
-      { x: 165, cx: 250, color: '#4f8ef7', who: '아틀라스' },
-      { x: 415, cx: 500, color: '#efa03c', who: '펜촉' },
-      { x: 665, cx: 750, color: '#9b7bf0', who: '스코어' }
+      { x: 150, cx: 225, color: '#4f8ef7', who: '아틀라스' },
+      { x: 350, cx: 425, color: '#efa03c', who: '펜촉' },
+      { x: 550, cx: 625, color: '#9b7bf0', who: '스코어' },
+      { x: 750, cx: 825, color: '#2fa9a0', who: '뮤즈' }
     ];
     desks.forEach(function (d) {
-      desk(g, d.x, 330, 170, 70);
+      desk(g, d.x, 330, 150, 70);
       chair(g, d.cx, 412);
-      monitor(g, d.x + 26, 340, 42, 30, d.color);
-      fillRR(g, d.x + 84, 372, 56, 8, 3, '#cfd6df');
-      mug(g, d.x + 146, 384, 1, '#f6f1e7');
-      fillRR(g, d.x + 122, 344, 34, 24, 2, '#fffdf7');
+      monitor(g, d.x + 20, 340, 40, 29, d.color);
+      fillRR(g, d.x + 74, 373, 50, 8, 3, '#cfd6df');
+      mug(g, d.x + 126, 384, 1, '#f6f1e7');
+      fillRR(g, d.x + 104, 344, 32, 24, 2, '#fffdf7');
       g.strokeStyle = '#e0d6c2'; g.lineWidth = 1;
-      for (var i = 1; i < 4; i++) { g.beginPath(); g.moveTo(d.x + 126, 344 + i * 5); g.lineTo(d.x + 152, 344 + i * 5); g.stroke(); }
+      for (var i = 1; i < 4; i++) { g.beginPath(); g.moveTo(d.x + 108, 344 + i * 5); g.lineTo(d.x + 132, 344 + i * 5); g.stroke(); }
       g.fillStyle = d.color; g.globalAlpha = .85;
-      fillRR(g, d.x + 60, 388, 34, 5, 2.5, d.color);
+      fillRR(g, d.x + 52, 388, 32, 5, 2.5, d.color);
       g.globalAlpha = 1;
     });
 
@@ -704,6 +713,16 @@
     } else if (c.m.id === 'quill') {
       g.fillStyle = 'rgba(255,255,255,.9)';
       fillRR(g, -1, -31, 2, 12, 1, 'rgba(255,255,255,.9)');
+    } else if (c.m.id === 'muse') {
+      /* 나침반 배지 — 현장에서 방향을 잡는 수집 담당 */
+      g.fillStyle = 'rgba(255,255,255,.94)'; g.beginPath(); g.arc(0, -25, 5.8, 0, TAU); g.fill();
+      g.strokeStyle = '#0f5a55'; g.lineWidth = 1.1;
+      g.beginPath(); g.arc(0, -25, 5.8, 0, TAU); g.stroke();
+      g.fillStyle = '#e2637a';
+      g.beginPath(); g.moveTo(0, -29.6); g.lineTo(2.2, -25); g.lineTo(0, -20.4); g.lineTo(-2.2, -25);
+      g.closePath(); g.fill();
+      g.fillStyle = 'rgba(15,90,85,.85)';
+      g.beginPath(); g.moveTo(0, -20.4); g.lineTo(2.2, -25); g.lineTo(-2.2, -25); g.closePath(); g.fill();
     } else {
       g.fillStyle = 'rgba(255,255,255,.92)';
       g.font = '800 8px "Noto Sans KR", sans-serif';
@@ -781,6 +800,16 @@
       g.beginPath(); g.arc(16, -30, 5, 0, TAU); g.stroke();
       g.beginPath(); g.moveTo(19.6, -26.4); g.lineTo(23, -23); g.stroke();
       g.fillStyle = 'rgba(180,214,255,.55)'; g.beginPath(); g.arc(16, -30, 4, 0, TAU); g.fill();
+    } else if (c.m.id === 'muse') {
+      /* 스카우트 모자 */
+      g.fillStyle = '#ffe08a'; g.strokeStyle = '#8a6b1d'; g.lineWidth = 1.3;
+      g.beginPath(); g.ellipse(0, -61.5, 12.6, 5.4, 0, Math.PI, TAU); g.closePath(); g.fill(); g.stroke();
+      fillRR(g, -14, -62.4, 28, 3.6, 1.8, '#f3cf62');
+      g.strokeStyle = 'rgba(138,107,29,.5)'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(-14, -60.9); g.lineTo(14, -60.9); g.stroke();
+      /* 가방끈 */
+      g.strokeStyle = 'rgba(15,90,85,.5)'; g.lineWidth = 2.2; g.lineCap = 'round';
+      g.beginPath(); g.moveTo(-7, -37); g.lineTo(7, -15); g.stroke();
     }
 
     g.restore();
@@ -808,25 +837,29 @@
       pickle: ['이번 주 브리핑, 이대로 가자', '제목 한 번만 더 꺾자', '다들 상태 보고해 줘'],
       atlas: ['원문 링크 확보했어', '도표는 두 장이면 충분해', '숫자 근거부터 보자'],
       quill: ['첫 문장이 좀 밋밋한데?', '제목 후보 다섯 개 뽑았어', '비유 하나만 더 얹을게'],
-      score: ['공식 날짜 다시 확인했어', '오탈자 없음, 통과', '계산식 두 번 검산했어']
+      score: ['공식 날짜 다시 확인했어', '오탈자 없음, 통과', '계산식 두 번 검산했어'],
+      muse: ['원문 링크 세 개 확보했어', '공식 발표문 그대로 옮겼어', '못 찾은 건 따로 표시해 둘게']
     },
     meeting: {
       pickle: ['회의 시작. 안건은 이번 주 브리핑 편성.', '좋아, 그럼 순서대로 가자.'],
       atlas: ['데이터는 목요일 기준으로 잡았어.', '도표는 두 장으로 줄이죠.'],
       quill: ['제목은 "이번 주 돈 되는 뉴스"로 갈게.', '문장은 세 줄씩 끊을게.'],
-      score: ['숫자 출처 두 개가 안 맞아.', '그건 제가 다시 검산할게.']
+      score: ['숫자 출처 두 개가 안 맞아.', '그건 제가 다시 검산할게.'],
+      muse: ['증거 패킷 먼저 공유할게.', '판정은 스코어가 맡아.']
     },
     cafe: {
       pickle: ['아메리카노 한 잔. 오늘 세 잔째.', '잠깐 쉬자, 머리 식히고.'],
       atlas: ['커피는 디카페인으로.', '여기서 아이디어가 더 나와.'],
       quill: ['카페인 없으면 문장이 안 써져.', '이 각도로 한 번 더 볼까.'],
-      score: ['검산 전엔 커피부터.', '이 컵 귀엽지 않아?']
+      score: ['검산 전엔 커피부터.', '이 컵 귀엽지 않아?'],
+      muse: ['현장 돌고 오니 목이 마르네.', '다음 조사는 어디부터 갈까?']
     },
     studio: {
       pickle: ['발행 전 최종 확인. 네 가지만 보자.', '확인되면 바로 올려.'],
       atlas: ['도표 캡션 확인 완료.', '링크 세 개 정상이야.'],
       quill: ['제목·요약 다듬었어.', '오탈자 없음.'],
-      score: ['HTML과 모바일 화면 확인.', '390px에서 안 깨져.']
+      score: ['HTML과 모바일 화면 확인.', '390px에서 안 깨져.'],
+      muse: ['깨진 링크 없어.', '발행 주소 정상 확인.']
     }
   };
 
@@ -959,7 +992,7 @@
       if (m.char) goTo(m.char, next, { speak: false });
     });
     addLog(null, MODE_LOG[next] || next);
-    announce((MODE_LABEL[next] || next) + ' — 네 명이 이동합니다');
+    announce((MODE_LABEL[next] || next) + ' — ' + MEMBERS.length + '명이 이동합니다');
 
     /* 대화는 모두 도착한 뒤부터 순서대로 */
     var lines = LINES[next] || LINES.work;
@@ -1057,6 +1090,9 @@
     var card = document.createElement('button');
     card.type = 'button';
     card.className = 'member';
+    card.title = m.name + ' · ' + m.role + (m.id === 'muse'
+      ? ' · Gmail·캘린더는 읽기 전용(발송·수정·삭제 금지), 발행 권한 없음'
+      : '');
     card.innerHTML =
       '<span class="ava" style="background:linear-gradient(160deg,' + m.color + ',' + (m.color2 || m.color) + ')">' + m.letter + '</span>' +
       '<span class="meta"><b>' + m.name + '</b><small>' + m.role + ' · 각자 자리에서 집중</small></span>' +
@@ -1300,10 +1336,12 @@
 
     chars.forEach(function (c) { setStatus(c, 'work'); });
 
-    document.getElementById('teamNote').textContent = '4명 근무 중';
+    document.getElementById('teamNote').textContent = MEMBERS.length + '명 근무 중';
     addLog(null, '비서실 문을 열었습니다');
     addLog('pickle', '작업 중 — 오늘 루틴 확인');
     addLog('atlas', '작업 중 — 주간 지표 정리');
+    addLog('muse', '작업 중 — 현장 원문 수집');
+    addLog(null, '뮤즈(스카우트) 합류 — 현장 수집 · 비서실 운영');
 
     tickClock();
     refreshRoutine();
