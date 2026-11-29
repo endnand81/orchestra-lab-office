@@ -66,11 +66,11 @@
       muse:   { x: 634, y: 146, zone: 'meeting' }
     },
     cafe: {
-      pickle: { x: 54,  y: 530, zone: 'cafe' },
+      pickle: { x: 56,  y: 530, zone: 'cafe' },
       atlas:  { x: 100, y: 530, zone: 'cafe' },
-      quill:  { x: 146, y: 530, zone: 'cafe' },
-      score:  { x: 192, y: 530, zone: 'cafe' },
-      muse:   { x: 238, y: 530, zone: 'cafe' }
+      quill:  { x: 144, y: 530, zone: 'cafe' },
+      score:  { x: 188, y: 530, zone: 'cafe' },
+      muse:   { x: 232, y: 530, zone: 'cafe' }
     },
     studio: {
       pickle: { x: 776, y: 110, zone: 'studio' },
