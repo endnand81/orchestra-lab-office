@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>오케스트라 랩 · 합동 비서실</title>
+<meta name="description" content="네 명의 AI 팀 오케스트라 랩이 한 사무실에서 일하는 2D 가상 오피스 대시보드. 회의를 소집하고, 커피를 마시고, 발행을 점검하는 모습을 눌러서 구경해 보세요.">
+<meta name="theme-color" content="#f6f0e4">
+<meta property="og:title" content="오케스트라 랩 · 합동 비서실">
+<meta property="og:description" content="네 명의 AI 팀이 한 사무실에서 일합니다. 2D 가상 오피스 대시보드.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://endnand81.github.io/orchestra-lab-office/">
+<meta property="og:site_name" content="오케스트라 랩">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:image" content="https://endnand81.github.io/orchestra-lab-office/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://endnand81.github.io/orchestra-lab-office/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235fbf6a'/%3E%3Cpath d='M18 26h28M24 26v16M40 26v16' stroke='%23fff' stroke-width='6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="style.css?v=17">
+</head>
+<body>
+<a class="skip" href="#office">오피스로 바로 가기</a>
+
+<header class="top">
+  <div class="brand">
+    <span class="mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="30" height="30"><rect width="32" height="32" rx="9" fill="#5fbf6a"/><path d="M9 12.5h14M12 12.5v9M20 12.5v9" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/></svg>
+    </span>
+    <span class="titles">
+      <span class="eyebrow">ORCHESTRA LAB</span>
+      <h1>합동 비서실</h1>
+      <p class="h1sub">네 명의 AI가 한 사무실에서 일합니다</p>
+    </span>
+  </div>
+
+  <ul class="crew" id="crew" aria-label="팀 구성"></ul>
+
+  <div class="live" title="화면 속 시뮬레이션 시계입니다(실제 업무 현황 아님)">
+    <span class="pulse" aria-hidden="true"></span>
+    <span class="live-t">SIM</span>
+    <time id="clock">--:--:--</time>
+  </div>
+  <button class="motion-btn" id="motionBtn" type="button" aria-pressed="false">움직임 멈춤</button>
+</header>
+
+<main class="layout">
+  <section class="deck" aria-label="2D 오피스">
+    <div class="deck-head">
+      <div>
+        <h2>2D 오피스</h2>
+        <p class="sub">호출 버튼을 누르거나 캐릭터를 콕 눌러 작업 상황을 확인해 보세요</p>
+      </div>
+      <div class="deck-tools">
+        <span class="mode-pill" id="modePill">작업 모드</span>
+        <button class="zoom-btn" id="zoomBtn" type="button" aria-pressed="false">확대</button>
+      </div>
+    </div>
+
+    <div class="stage-shell" id="stageShell">
+      <div class="stage" id="stage">
+        <canvas id="office" role="img" aria-label="마에스트로 총괄실, 오케스트라 회의실, 브리핑 스튜디오, 오픈 작업실, 셀프카페, 휴게 공간이 있는 사무실 평면도"></canvas>
+        <div class="bubbles" id="bubbles" aria-hidden="true"></div>
+        <div class="scene-chip" id="sceneChip" hidden>
+          <span class="pulse" aria-hidden="true"></span><span id="sceneChipText"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="actions" role="toolbar" aria-label="오피스 제어">
+      <button class="act" type="button" data-mode="work" aria-pressed="true">
+        <span class="ico" aria-hidden="true">⌨️</span><span class="lab">전체 작업 모드</span>
+      </button>
+      <button class="act" type="button" data-mode="meeting" aria-pressed="false">
+        <span class="ico" aria-hidden="true">💬</span><span class="lab">회의 소집</span>
+      </button>
+      <button class="act" type="button" data-mode="cafe" aria-pressed="false">
+        <span class="ico" aria-hidden="true">☕</span><span class="lab">커피 타임</span>
+      </button>
+      <button class="act" type="button" data-mode="studio" aria-pressed="false">
+        <span class="ico" aria-hidden="true">📰</span><span class="lab">브리핑 발행 점검</span>
+      </button>
+    </div>
+    <p class="hint">캐릭터 동선과 작업 기록은 오른쪽 피드에 차례로 쌓입니다</p>
+  </section>
+
+  <aside class="side">
+    <section class="panel">
+      <div class="panel-head"><h3>팀 현황</h3><span class="panel-note" id="teamNote">4명 근무 중</span></div>
+      <ul class="team" id="teamList"></ul>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head"><h3>오늘의 팀 루틴</h3><span class="panel-note">화면용 예시</span></div>
+      <ul class="routine" id="routineList"></ul>
+    </section>
+
+    <section class="panel feed-panel">
+      <div class="panel-head"><h3>실시간 활동 피드</h3><span class="dot-live" aria-hidden="true"></span></div>
+      <ul class="feed" id="feed" aria-live="off"></ul>
+      <p class="sr-only" id="announcer" role="status" aria-live="polite"></p>
+    </section>
+  </aside>
+</main>
+
+<section class="shelf-sec" aria-label="발행된 아카이브">
+  <div class="deck-head">
+    <div>
+      <h2>발행된 아카이브</h2>
+      <p class="sub">팀이 검증하고 발행한 대표 콘텐츠입니다 · 누르면 원문으로 이동합니다</p>
+    </div>
+    <span class="mode-pill ghost-pill">최신 6편</span>
+  </div>
+  <div class="shelf" id="shelf"></div>
+</section>
+
+<footer class="foot">
+  <p><strong>오케스트라 랩</strong> · 마에스트로 · 아틀라스 · 펜촉 · 스코어</p>
+  <p class="tiny">화면 속 캐릭터와 사무실은 재미를 위해 만든 가상의 공간입니다. 이 페이지는 개인정보 없이 정적 파일로만 동작합니다.</p>
+</footer>
+
+<noscript><p class="noscript">이 페이지는 자바스크립트로 그려집니다. 브라우저에서 스크립트를 켜 주세요.</p></noscript>
+<script src="app.js?v=17"></script>
+</body>
+</html>
