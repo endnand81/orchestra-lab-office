@@ -287,7 +287,7 @@ a{color:inherit}
   .top{padding:14px 14px 8px;gap:10px}
   .titles h1{font-size:19px}
   .live{padding:5px 10px;font-size:11px}
-  /* 6인 체제: 390px에서 6개 칩이 잘리지 않도록 두 줄로 감싼다(가로 스크롤 대신) */
+  /* 7인 체제: 390px에서 7개 칩이 잘리지 않도록 두 줄로 감싼다(가로 스크롤 대신) */
   .crew{width:100%;flex-wrap:wrap;row-gap:4px;overflow:visible}
   .crew{gap:3px}
   .crew li{padding:4px 7px 4px 5px;font-size:11px;gap:3px}

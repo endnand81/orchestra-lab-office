@@ -21,20 +21,27 @@
   });
 
   /* ═══════════════════════ 팀 ═══════════════════════ */
+  /* 7인 체제 (2026-12-09) — muse는 id를 유지하고 표시 이름만 스카우트로 쓴다 */
   var MEMBERS = [
-    { id: 'pickle', name: '마에스트로 피클', short: '피클', role: '총괄 · 검수', letter: '피',
+    { id: 'pickle', name: '마에스트로', short: '마에스트로', role: 'COO · 총괄', letter: '피',
       color: '#5fbf6a', color2: '#43a750', dark: '#2a6d37', accent: '#ffd76a' },
-    { id: 'atlas', name: '아틀라스', short: '아틀라스', role: '전략 · 데이터', letter: '아',
+    { id: 'atlas', name: '아틀라스', short: '아틀라스', role: 'SV · 실행 허브', letter: '아',
       color: '#4f8ef7', color2: '#3672dc', dark: '#24457e', accent: '#ffd166' },
-    { id: 'quill', name: '펜촉', short: '펜촉', role: '집필 · 문장', letter: '펜',
+    { id: 'quill', name: '펜촉', short: '펜촉', role: '작가 · 집필', letter: '펜',
       color: '#efa03c', color2: '#dc8a25', dark: '#8a4d10', accent: '#fff3d6' },
-    { id: 'score', name: '스코어', short: '스코어', role: '검증 · 구현', letter: '스',
+    { id: 'score', name: '스코어', short: '스코어', role: 'QA · 검수', letter: '스',
       color: '#9b7bf0', color2: '#8460e0', dark: '#4a2f8c', accent: '#8fe6c8' },
-    { id: 'muse', name: '뮤즈', short: '뮤즈', role: '수집 · 운영', letter: '뮤',
+    { id: 'muse', name: '스카우트', short: '스카우트', role: '1팀장 · 블로그', letter: '카',
       color: '#2fa9a0', color2: '#1f8d85', dark: '#0f5a55', accent: '#ffe08a' },
-    { id: 'radar', name: '레이더', short: '레이더', role: '검색 · 수집', letter: '레',
+    { id: 'keyring', name: '키링', short: '키링', role: '2팀장 · 캐러셀', letter: '키',
+      color: '#e05c7a', color2: '#c9486a', dark: '#83304a', accent: '#ffdbe4' },
+    { id: 'radar', name: '레이더', short: '레이더', role: 'SE · 검색', letter: '레',
       color: '#0e8fa8', color2: '#0b7185', dark: '#064a58', accent: '#22d3ee' }
   ];
+  var CARD_NOTE = {
+    muse: ' · Gmail·캘린더는 읽기 전용(발송·수정·삭제 금지), 발행 권한 없음',
+    keyring: ' · 캐러셀 편집까지, 발행 권한 없음'
+  };
   var BY_ID = {};
   MEMBERS.forEach(function (m) { BY_ID[m.id] = m; });
 
@@ -47,7 +54,7 @@
     studio:  { x: 700, y: 22, w: 276, h: 172, name: '브리핑 스튜디오', tint: 'rgba(239,160,60,.11)', line: '#f0dcc2',
                door: { side: 'bottom', x: 838, w: 56 } },
     cafe:    { x: 24, y: 452, w: 226, h: 160, name: '셀프카페', tint: 'rgba(198,138,88,.12)', line: '#ecd7c2',
-               door: { side: 'top', x: 137, w: 56 } },
+               door: { side: 'top', x: 215, w: 48 } },
     lounge:  { x: 756, y: 452, w: 220, h: 160, name: '휴게 · 놀이공간', tint: 'rgba(155,123,240,.10)', line: '#e2d9f8',
                door: { side: 'top', x: 866, w: 56 } }
   };
@@ -55,14 +62,16 @@
   var SPOTS = {
     work: {
       pickle: { x: 120, y: 116, zone: 'office' },
-      atlas:  { x: 189, y: 326, zone: 'desk' },
-      quill:  { x: 327, y: 326, zone: 'desk' },
-      score:  { x: 465, y: 326, zone: 'desk' },
-      muse:   { x: 603, y: 326, zone: 'desk' },
-      radar:  { x: 741, y: 326, zone: 'desk' }
+      atlas:  { x: 185, y: 326, zone: 'desk' },
+      quill:  { x: 315, y: 326, zone: 'desk' },
+      score:  { x: 445, y: 326, zone: 'desk' },
+      muse:   { x: 575, y: 326, zone: 'desk' },
+      keyring: { x: 705, y: 326, zone: 'desk' },
+      radar:  { x: 835, y: 326, zone: 'desk' }
     },
     meeting: {
       pickle: { x: 412, y: 86,  zone: 'meeting' },
+      keyring: { x: 496, y: 86, zone: 'meeting' },
       atlas:  { x: 580, y: 86,  zone: 'meeting' },
       quill:  { x: 580, y: 190, zone: 'meeting' },
       score:  { x: 412, y: 190, zone: 'meeting' },
@@ -70,26 +79,29 @@
       radar:  { x: 366, y: 146, zone: 'meeting' }
     },
     cafe: {
-      pickle: { x: 48,  y: 530, zone: 'cafe' },
-      atlas:  { x: 84,  y: 530, zone: 'cafe' },
-      quill:  { x: 120, y: 530, zone: 'cafe' },
-      score:  { x: 156, y: 530, zone: 'cafe' },
-      muse:   { x: 192, y: 530, zone: 'cafe' },
-      radar:  { x: 228, y: 530, zone: 'cafe' }
+      pickle: { x: 40,  y: 530, zone: 'cafe' },
+      atlas:  { x: 71,  y: 530, zone: 'cafe' },
+      quill:  { x: 102, y: 530, zone: 'cafe' },
+      score:  { x: 133, y: 530, zone: 'cafe' },
+      muse:   { x: 164, y: 530, zone: 'cafe' },
+      keyring: { x: 195, y: 530, zone: 'cafe' },
+      radar:  { x: 226, y: 530, zone: 'cafe' }
     },
     studio: {
       pickle: { x: 776, y: 110, zone: 'studio' },
-      atlas:  { x: 884, y: 110, zone: 'studio' },
-      quill:  { x: 940, y: 172, zone: 'studio' },
+      atlas:  { x: 830, y: 110, zone: 'studio' },
+      quill:  { x: 884, y: 110, zone: 'studio' },
       score:  { x: 742, y: 186, zone: 'studio' },
       muse:   { x: 822, y: 186, zone: 'studio' },
-      radar:  { x: 878, y: 186, zone: 'studio' }
+      keyring: { x: 878, y: 186, zone: 'studio' },
+      radar:  { x: 940, y: 172, zone: 'studio' }
     },
     lounge: {
       pickle: { x: 790, y: 600, zone: 'lounge' },
       atlas:  { x: 848, y: 600, zone: 'lounge' },
       quill:  { x: 906, y: 600, zone: 'lounge' },
       score:  { x: 786, y: 526, zone: 'lounge' },
+      keyring: { x: 830, y: 520, zone: 'lounge' },
       muse:   { x: 952, y: 596, zone: 'lounge' },
       radar:  { x: 884, y: 520, zone: 'lounge' }
     }
@@ -124,16 +136,17 @@
 
     Object.keys(ROOMS).forEach(function (k) { wallBlocks(ROOMS[k]); });
 
-    block(44, 124, 152, 58);        // 총괄실 책상
+    block(44, 128, 130, 36);        // 총괄실 책상 (오른쪽에 다닐 길을 남긴다)
     block(190, 52, 22, 22);         // 화분
     block(404, 106, 184, 68);       // 회의 테이블
-    block(748, 124, 168, 46);       // 스튜디오 책상
-    block(130, 330, 118, 70);       // 오픈 데스크 1 (아틀라스)
-    block(268, 330, 118, 70);       // 오픈 데스크 2 (펜촉)
-    block(406, 330, 118, 70);       // 오픈 데스크 3 (스코어)
-    block(544, 330, 118, 70);       // 오픈 데스크 4 (뮤즈)
-    block(682, 330, 118, 70);       // 오픈 데스크 5 (레이더)
-    block(40, 476, 190, 32);        // 카페 카운터
+    block(748, 124, 168, 34);       // 스튜디오 책상 (앞뒤로 다닐 틈을 남긴다)
+    block(130, 330, 110, 70);       // 오픈 데스크 1 (아틀라스)
+    block(260, 330, 110, 70);       // 오픈 데스크 2 (펜촉)
+    block(390, 330, 110, 70);       // 오픈 데스크 3 (스코어)
+    block(520, 330, 110, 70);       // 오픈 데스크 4 (스카우트)
+    block(650, 330, 110, 70);       // 오픈 데스크 5 (키링)
+    block(780, 330, 110, 70);       // 오픈 데스크 6 (레이더)
+    block(40, 476, 150, 32);        // 카페 카운터 (오른쪽에 통로를 남긴다)
     block(204, 552, 34, 46);        // 냉장고
     block(786, 538, 140, 42);       // 소파
     block(874, 250, 74, 52);        // 복합기
@@ -443,12 +456,12 @@
     /* ── 총괄실 ── */
     (function () {
       var r = ROOMS.office;
-      desk(g, 44, 124, 152, 58);
+      desk(g, 44, 128, 130, 36);
       monitor(g, 56, 132, 34, 26, '#5fbf6a');
       fillRR(g, 100, 156, 40, 8, 3, '#cfd6df');
-      fillRR(g, 148, 140, 30, 20, 2, '#fffaf0');
-      g.strokeStyle = '#dbcdb2'; g.strokeRect(148.5, 140.5, 29, 19);
-      mug(g, 186, 148, 1, '#f6f1e7');
+      fillRR(g, 138, 132, 30, 20, 2, '#fffaf0');
+      g.strokeStyle = '#dbcdb2'; g.strokeRect(138.5, 132.5, 29, 19);
+      mug(g, 94, 132, 1, '#f6f1e7');
       plant(g, 200, 74, .85);
       /* 벽시계 */
       g.fillStyle = '#fff'; g.beginPath(); g.arc(62, 50, 11, 0, TAU); g.fill();
@@ -502,16 +515,16 @@
       mug(g, 440, 112, .9, '#efe0c8');
       plant(g, 496, 122, .55);
 
-      chair(g, 412, 86); chair(g, 580, 86); chair(g, 580, 190); chair(g, 412, 190); chair(g, 634, 146); chair(g, 366, 146);
+      chair(g, 412, 86); chair(g, 496, 86); chair(g, 580, 86); chair(g, 580, 190); chair(g, 412, 190); chair(g, 634, 146); chair(g, 366, 146);
       label(g, r.x + 12, r.y + 64, '오케스트라 회의실');
     })();
 
     /* ── 브리핑 스튜디오 ── */
     (function () {
       var r = ROOMS.studio;
-      desk(g, 748, 124, 168, 46);
+      desk(g, 748, 124, 168, 34);
       monitor(g, 866, 130, 34, 24, '#efa03c');
-      fillRR(g, 800, 152, 44, 8, 3, '#cfd6df');
+      fillRR(g, 800, 146, 44, 8, 3, '#cfd6df');
       /* 마이크 */
       g.strokeStyle = '#8a929c'; g.lineWidth = 2.4; g.lineCap = 'round';
       g.beginPath(); g.moveTo(760, 152); g.lineTo(760, 120); g.lineTo(776, 112); g.stroke();
@@ -539,25 +552,26 @@
       label(g, r.x + 12, r.y + 10, '브리핑 스튜디오');
     })();
 
-    /* ── 오픈 작업실 데스크 5개 ── */
+    /* ── 오픈 작업실 데스크 6개 ── */
     var desks = [
-      { x: 130, cx: 189, color: '#4f8ef7', who: '아틀라스' },
-      { x: 268, cx: 327, color: '#efa03c', who: '펜촉' },
-      { x: 406, cx: 465, color: '#9b7bf0', who: '스코어' },
-      { x: 544, cx: 603, color: '#2fa9a0', who: '뮤즈' },
-      { x: 682, cx: 741, color: '#0e8fa8', who: '레이더' }
+      { x: 130, cx: 185, color: '#4f8ef7', who: '아틀라스' },
+      { x: 260, cx: 315, color: '#efa03c', who: '펜촉' },
+      { x: 390, cx: 445, color: '#9b7bf0', who: '스코어' },
+      { x: 520, cx: 575, color: '#2fa9a0', who: '스카우트' },
+      { x: 650, cx: 705, color: '#e05c7a', who: '키링' },
+      { x: 780, cx: 835, color: '#0e8fa8', who: '레이더' }
     ];
     desks.forEach(function (d) {
-      desk(g, d.x, 330, 118, 70);
+      desk(g, d.x, 330, 110, 70);
       chair(g, d.cx, 412);
       monitor(g, d.x + 14, 340, 36, 27, d.color);
-      fillRR(g, d.x + 58, 373, 42, 8, 3, '#cfd6df');
-      mug(g, d.x + 100, 384, 1, '#f6f1e7');
-      fillRR(g, d.x + 84, 344, 26, 22, 2, '#fffdf7');
+      fillRR(g, d.x + 56, 373, 40, 8, 3, '#cfd6df');
+      mug(g, d.x + 94, 384, 1, '#f6f1e7');
+      fillRR(g, d.x + 70, 344, 26, 22, 2, '#fffdf7');
       g.strokeStyle = '#e0d6c2'; g.lineWidth = 1;
-      for (var i = 1; i < 4; i++) { g.beginPath(); g.moveTo(d.x + 87, 344 + i * 5); g.lineTo(d.x + 107, 344 + i * 5); g.stroke(); }
+      for (var i = 1; i < 4; i++) { g.beginPath(); g.moveTo(d.x + 73, 344 + i * 5); g.lineTo(d.x + 93, 344 + i * 5); g.stroke(); }
       g.fillStyle = d.color; g.globalAlpha = .85;
-      fillRR(g, d.x + 44, 388, 30, 5, 2.5, d.color);
+      fillRR(g, d.x + 44, 388, 26, 5, 2.5, d.color);
       g.globalAlpha = 1;
     });
 
@@ -579,20 +593,20 @@
     /* ── 셀프카페 ── */
     (function () {
       var r = ROOMS.cafe;
-      softBox(g, 40, 476, 190, 32, 8);
-      fillRR(g, 40, 476, 190, 32, 8, '#cfa87c');
-      fillRR(g, 40, 474, 190, 10, 5, '#e3c49c');
+      softBox(g, 40, 476, 150, 32, 8);
+      fillRR(g, 40, 476, 150, 32, 8, '#cfa87c');
+      fillRR(g, 40, 474, 150, 10, 5, '#e3c49c');
       /* 커피머신 */
       fillRR(g, 54, 452, 46, 26, 4, '#3f474f');
       fillRR(g, 58, 456, 38, 9, 2, '#2c333a');
       fillRR(g, 66, 468, 22, 8, 1.5, '#c8cdd3');
       g.fillStyle = '#e0603f'; g.beginPath(); g.arc(92, 458, 1.8, 0, TAU); g.fill();
       /* 컵 */
-      for (var i = 0; i < 4; i++) mug(g, 120 + i * 17, 464, 1, '#fffdf7');
+      for (var i = 0; i < 4; i++) mug(g, 118 + i * 14, 464, 1, '#fffdf7');
       /* 스낵 */
-      fillRR(g, 176, 460, 26, 18, 3, '#f0dcc2');
-      g.fillStyle = '#c98a5a'; g.beginPath(); g.arc(184, 466, 3, 0, TAU); g.fill();
-      g.fillStyle = '#8fae6f'; g.beginPath(); g.arc(194, 467, 3, 0, TAU); g.fill();
+      fillRR(g, 166, 460, 22, 18, 3, '#f0dcc2');
+      g.fillStyle = '#c98a5a'; g.beginPath(); g.arc(173, 466, 3, 0, TAU); g.fill();
+      g.fillStyle = '#8fae6f'; g.beginPath(); g.arc(181, 467, 3, 0, TAU); g.fill();
       /* 냉장고 */
       fillRR(g, 204, 552, 34, 46, 4, '#e8eef1');
       g.strokeStyle = '#cfd8dc'; g.strokeRect(204.5, 552.5, 33, 45);
@@ -732,6 +746,16 @@
       g.closePath(); g.fill();
       g.fillStyle = 'rgba(15,90,85,.85)';
       g.beginPath(); g.moveTo(0, -20.4); g.lineTo(2.2, -25); g.lineTo(-2.2, -25); g.closePath(); g.fill();
+    } else if (c.m.id === 'keyring') {
+      /* 캐러셀 카드 배지 — 장 넘김 점 3개 */
+      g.fillStyle = 'rgba(255,255,255,.94)';
+      fillRR(g, -7, -31, 14, 11, 3, 'rgba(255,255,255,.94)');
+      g.strokeStyle = '#c9486a'; g.lineWidth = 1;
+      strokeRR(g, -6.5, -30.5, 13, 10, 3, '#c9486a', 1);
+      g.fillStyle = '#c9486a';
+      g.beginPath(); g.arc(-4, -25.5, 1.5, 0, TAU); g.fill();
+      g.beginPath(); g.arc(0, -25.5, 1.5, 0, TAU); g.fill();
+      g.beginPath(); g.arc(4, -25.5, 1.5, 0, TAU); g.fill();
     } else {
       g.fillStyle = 'rgba(255,255,255,.92)';
       g.font = '800 8px "Noto Sans KR", sans-serif';
@@ -834,6 +858,18 @@
       /* 가방끈 */
       g.strokeStyle = 'rgba(15,90,85,.5)'; g.lineWidth = 2.2; g.lineCap = 'round';
       g.beginPath(); g.moveTo(-7, -37); g.lineTo(7, -15); g.stroke();
+    } else if (c.m.id === 'keyring') {
+      /* 열쇠고리 — 허리 옆 링 + 카드 태그 */
+      g.strokeStyle = '#83304a'; g.lineWidth = 2; g.lineCap = 'round';
+      g.beginPath(); g.arc(18, -10, 3.8, 0, TAU); g.stroke();
+      g.fillStyle = '#ffdbe4';
+      fillRR(g, 13, -24, 9, 12, 2.5, '#ffdbe4');
+      g.strokeStyle = '#c9486a'; g.lineWidth = 1;
+      strokeRR(g, 13.5, -23.5, 8, 11, 2.5, '#c9486a', 1);
+      g.fillStyle = '#c9486a';
+      g.beginPath(); g.arc(15.4, -19, 1.1, 0, TAU); g.fill();
+      g.beginPath(); g.arc(17.5, -19, 1.1, 0, TAU); g.fill();
+      g.beginPath(); g.arc(19.6, -19, 1.1, 0, TAU); g.fill();
     }
 
     g.restore();
@@ -863,6 +899,7 @@
       quill: ['첫 문장이 좀 밋밋한데?', '제목 후보 다섯 개 뽑았어', '비유 하나만 더 얹을게'],
       score: ['공식 날짜 다시 확인했어', '오탈자 없음, 통과', '계산식 두 번 검산했어'],
       muse: ['원문 링크 세 개 확보했어', '공식 발표문 그대로 옮겼어', '못 찾은 건 따로 표시해 둘게'],
+      keyring: ['캐러셀 1일 1편, 오늘도 간다', '카드 여덟 장으로 잘랐어', '첫 장 후킹 문구 다시 뽑을게'],
       radar: ['여섯 갈래 검색 다 돌렸어', '출처 등급 매겨서 넘길게', '못 찾은 항목은 아래에 모았어']
     },
     meeting: {
@@ -871,6 +908,7 @@
       quill: ['제목은 "이번 주 돈 되는 뉴스"로 갈게.', '문장은 세 줄씩 끊을게.'],
       score: ['숫자 출처 두 개가 안 맞아.', '그건 제가 다시 검산할게.'],
       muse: ['증거 패킷 먼저 공유할게.', '판정은 스코어가 맡아.'],
+      keyring: ['캐러셀은 여덟 장으로 가져갈게.', '표지 문구는 제가 다시 뽑을게요.'],
       radar: ['1차 출처부터 추려 왔어.', '24시간 안 기사만 골랐어.']
     },
     cafe: {
@@ -879,6 +917,7 @@
       quill: ['카페인 없으면 문장이 안 써져.', '이 각도로 한 번 더 볼까.'],
       score: ['검산 전엔 커피부터.', '이 컵 귀엽지 않아?'],
       muse: ['현장 돌고 오니 목이 마르네.', '다음 조사는 어디부터 갈까?'],
+      keyring: ['캐러셀은 커피 두 잔부터.', '이 카드 색감 어때?'],
       radar: ['검색만 하다 보면 목이 마르지.', '한 잔 하고 다시 돌릴게.']
     },
     studio: {
@@ -887,6 +926,7 @@
       quill: ['제목·요약 다듬었어.', '오탈자 없음.'],
       score: ['HTML과 모바일 화면 확인.', '390px에서 안 깨져.'],
       muse: ['깨진 링크 없어.', '발행 주소 정상 확인.'],
+      keyring: ['카드 여덟 장 전부 확인했어.', '앱에서 잘리지 않아.'],
       radar: ['출처 링크 전부 살아 있어.', 'C등급은 원문으로 바꿔 뒀어.']
     }
   };
@@ -1118,9 +1158,7 @@
     var card = document.createElement('button');
     card.type = 'button';
     card.className = 'member';
-    card.title = m.name + ' · ' + m.role + (m.id === 'muse'
-      ? ' · Gmail·캘린더는 읽기 전용(발송·수정·삭제 금지), 발행 권한 없음'
-      : '');
+    card.title = m.name + ' · ' + m.role + (CARD_NOTE[m.id] || '');
     card.innerHTML =
       '<span class="ava" style="background:linear-gradient(160deg,' + m.color + ',' + (m.color2 || m.color) + ')">' + m.letter + '</span>' +
       '<span class="meta"><b>' + m.name + '</b><small>' + m.role + ' · 각자 자리에서 집중</small></span>' +
@@ -1368,9 +1406,9 @@
     addLog(null, '비서실 문을 열었습니다');
     addLog('pickle', '작업 중 — 오늘 루틴 확인');
     addLog('atlas', '작업 중 — 주간 지표 정리');
-    addLog('muse', '작업 중 — 현장 원문 수집');
+    addLog('keyring', '작업 중 — 캐러셀 여덟 장 편집');
     addLog('radar', '작업 중 — 새벽 뉴스 6갈래 검색');
-    addLog(null, '레이더(검색 전담) 합류 — 6인 체제 가동');
+    addLog(null, '키링(2팀장 · 캐러셀) 합류 — 7인 체제 가동');
 
     tickClock();
     refreshRoutine();
