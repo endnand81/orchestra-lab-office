@@ -1,0 +1,16 @@
+{
+  "_note": "예시 문장은 추출 형식을 보여주기 위한 가상의 문장입니다. 실제 기사·인물·수치가 아닙니다.",
+  "examples": [
+    {
+      "text": "기획재정부는 12월 3일 2027년 경제성장률 전망치를 1.9%로 제시했다. 이는 6월 전망치 2.2%보다 0.3%포인트 낮은 수준이다. 기재부 관계자는 \"수출 회복이 예상보다 늦어지고 있다\"고 말했다.",
+      "extractions": [
+        { "class": "event", "text": "경제성장률 전망치를 1.9%로 제시했다", "attributes": { "action": "전망치 제시", "status": "발표" } },
+        { "class": "actor", "text": "기획재정부", "attributes": { "type": "기관" } },
+        { "class": "date", "text": "12월 3일", "attributes": { "when": "12월 3일" } },
+        { "class": "number", "text": "1.9%", "attributes": { "value": 1.9, "unit": "%", "basis": "2027년 경제성장률 전망치" } },
+        { "class": "number", "text": "0.3%포인트", "attributes": { "value": 0.3, "unit": "%p", "basis": "6월 전망치 2.2% 대비" } },
+        { "class": "claim", "text": "수출 회복이 예상보다 늦어지고 있다", "attributes": { "attributed_to": "기재부 관계자" } }
+      ]
+    }
+  ]
+}

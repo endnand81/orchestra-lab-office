@@ -66,6 +66,20 @@
 - **동선(12/1부터)**: 레이더 수집 → 스카우트 원문 보강·교차검증 → 노트북LM → 아틀라스 이미지 → 티스토리 발행 → 카카오톡 `ILLUMI STOCK` 공유.
 - **자리**: 오픈 작업실 5번째 데스크, 회의실 좌측 좌석, 카페 6번째 자리.
 
+## 문서 · 작업 규칙 (AI 에이전트 포함)
+
+이 저장소는 사람과 AI가 같은 기준으로 고칩니다. 화면을 만지기 전에 아래를 읽습니다.
+
+| 경로 | 무엇 |
+| --- | --- |
+| [`AGENTS.md`](AGENTS.md) | 저장소에 들어온 AI가 가장 먼저 읽는 안내 — 읽는 순서, 금지 사항, 권한 경계 |
+| [`DESIGN.md`](DESIGN.md) | 디자인 단일 기준서 — 실제 색·활자·간격·컴포넌트·반응형·접근성 값 |
+| [`.agents/skills/office-update-check/`](.agents/skills/office-update-check/SKILL.md) | 오피스 수정·배포 전 체크리스트(캐시 버스팅, 좌표, 390px, 개인정보) |
+| [`.agents/skills/plan-and-verify/`](.agents/skills/plan-and-verify/SKILL.md) | 계획(Elephant)과 문맥 없는 독립 검증(Goldfish) 분리 규칙 + [`docs/plan-verify-template.md`](docs/plan-verify-template.md) |
+| [`tools/langextract/`](tools/langextract/README.md) | 가전 스펙·판촉 안내·뉴스 → 구조화 JSON 추출 도구(원문 대조로 환각 차단) |
+
+스킬은 [Agent Skills](https://agentskills.io/specification) 형식(`SKILL.md` + YAML frontmatter)입니다. 안티그래비티·제미나이·클로드 코드 등이 `.agents/skills/`를 그대로 읽습니다.
+
 ## 로컬에서 열기
 
 ```bash

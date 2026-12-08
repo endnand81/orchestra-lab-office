@@ -1,0 +1,38 @@
+{
+  "name": "news-summary",
+  "title": "뉴스 기사 사실 추출",
+  "description": "기사 원문에서 사건, 주체, 수치, 시점, 출처 주장을 뽑아 요약·팩트체크의 재료로 쓴다. 요약문을 만들지 않고 원문 근거만 남긴다.",
+  "instructions": [
+    "원문 문장을 그대로 extraction_text로 쓴다.",
+    "기자의 해석과 인용된 주장을 섞지 않는다. 인용은 attributed_to에 누가 말했는지 적는다.",
+    "수치는 반올림·단위 변환하지 않는다.",
+    "원문에 없는 배경지식(업계 관행, 전망)을 채우지 않는다."
+  ],
+  "extraction_classes": [
+    {
+      "class": "event",
+      "description": "무슨 일이 있었는가",
+      "attributes": { "action": "string", "status": "발표|진행|종료|예정" }
+    },
+    {
+      "class": "actor",
+      "description": "사건의 주체(기관·기업·사람)",
+      "attributes": { "type": "기관|기업|사람|기타" }
+    },
+    {
+      "class": "number",
+      "description": "수치·통계",
+      "attributes": { "value": "number", "unit": "string", "basis": "string" }
+    },
+    {
+      "class": "date",
+      "description": "날짜·시점",
+      "attributes": { "when": "string" }
+    },
+    {
+      "class": "claim",
+      "description": "인용된 주장·발언",
+      "attributes": { "attributed_to": "string" }
+    }
+  ]
+}

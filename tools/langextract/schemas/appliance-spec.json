@@ -1,0 +1,43 @@
+{
+  "name": "appliance-spec",
+  "title": "가전 제품 스펙 추출",
+  "description": "제품 페이지·상담 자료·팜플렛의 비정형 문장에서 제품명, 스펙, 기능, 가격, 판촉, 주의사항을 뽑아 비교표로 만들 수 있게 한다.",
+  "instructions": [
+    "원문에 적힌 표현을 그대로 extraction_text로 쓴다. 요약·의역하지 않는다.",
+    "숫자와 단위는 붙여서 하나의 spec으로 뽑는다(예: '1,024 nit').",
+    "원문에 없는 추정·비교·우열 판단을 넣지 않는다.",
+    "같은 내용을 두 번 뽑지 않는다."
+  ],
+  "extraction_classes": [
+    {
+      "class": "product",
+      "description": "제품명 또는 모델명",
+      "attributes": { "category": "string", "model_code": "string" }
+    },
+    {
+      "class": "spec",
+      "description": "수치로 표현된 성능·규격",
+      "attributes": { "metric": "string", "value": "number", "unit": "string" }
+    },
+    {
+      "class": "feature",
+      "description": "기능·기술 이름과 그 설명",
+      "attributes": { "feature_name": "string", "effect": "string" }
+    },
+    {
+      "class": "price",
+      "description": "정가·판매가·할인액",
+      "attributes": { "amount_krw": "number", "price_type": "정가|판매가|할인액|월납입" }
+    },
+    {
+      "class": "promotion",
+      "description": "판촉 조건·기간·사은품",
+      "attributes": { "period": "string", "benefit": "string", "condition": "string" }
+    },
+    {
+      "class": "caveat",
+      "description": "조건·예외·유의 문구",
+      "attributes": { "reason": "string" }
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "name": "promo-notice",
+  "title": "판촉·행사 안내 추출",
+  "description": "매장 공지·문자·게시물의 판촉 안내에서 기간, 대상, 혜택, 조건, 적용 채널, 유의사항을 뽑아 일정과 조건을 한눈에 확인할 수 있게 한다.",
+  "instructions": [
+    "기간은 원문 표기를 그대로 쓴다(예: '12/1~12/31'). 날짜를 계산해 바꾸지 않는다.",
+    "혜택의 금액·수량은 숫자로, 단위는 원문 그대로.",
+    "'선착순', '한정수량' 같은 제한은 condition 또는 caveat로 뽑는다.",
+    "원문에 없는 대상(예: '신혼'을 '모든 신혼부부')을 확장 해석하지 않는다."
+  ],
+  "extraction_classes": [
+    {
+      "class": "period",
+      "description": "행사·판촉 기간",
+      "attributes": { "start": "string", "end": "string" }
+    },
+    {
+      "class": "target",
+      "description": "대상 고객",
+      "attributes": { "who": "string", "requirement": "string" }
+    },
+    {
+      "class": "benefit",
+      "description": "제공 혜택",
+      "attributes": { "amount_krw": "number", "kind": "할인|사은품|캐시백|포인트|기타" }
+    },
+    {
+      "class": "condition",
+      "description": "혜택을 받기 위한 조건",
+      "attributes": { "requirement": "string" }
+    },
+    {
+      "class": "channel",
+      "description": "적용 채널·매장·온라인",
+      "attributes": { "name": "string" }
+    },
+    {
+      "class": "caveat",
+      "description": "중복 적용·한정 수량 등 유의사항",
+      "attributes": { "reason": "string" }
+    }
+  ]
+}

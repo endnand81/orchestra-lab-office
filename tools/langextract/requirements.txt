@@ -1,0 +1,8 @@
+# google/langextract — 비정형 텍스트 → 구조화 추출
+# Python 3.10 이상 필요 (검증: 3.12)
+langextract>=1.7,<2
+
+# 아래는 선택 사항입니다. 쓰는 모델에 따라 필요할 때만 주석을 풀어 설치하세요.
+# - Gemini: LANGEXTRACT_API_KEY 환경변수로 키를 전달 (패키지에 포함된 클라이언트 사용)
+# - OpenAI: pip install langextract[openai]
+# - 로컬(Ollama): Ollama를 띄우고 --model qwen3 처럼 model_id만 바꿔 실행

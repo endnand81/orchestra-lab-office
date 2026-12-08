@@ -1,0 +1,16 @@
+{
+  "_note": "예시 문장은 추출 형식을 보여주기 위한 가상의 문장입니다. 실제 고객·매장 데이터가 아닙니다.",
+  "examples": [
+    {
+      "text": "[항동점] 12월 신혼부부 가전 패키지 행사 안내\n- 기간: 12/1(월)~12/31(수)\n- 대상: 2026년 결혼 예정 고객\n- 혜택: 패키지 3개 품목 구매 시 설치비 30만 원 지원\n- 조건: 매장 상담 후 당월 내 계약\n- 유의: 예산 소진 시 조기 종료",
+      "extractions": [
+        { "class": "channel", "text": "항동점", "attributes": { "name": "항동점" } },
+        { "class": "period", "text": "12/1(월)~12/31(수)", "attributes": { "start": "12/1", "end": "12/31" } },
+        { "class": "target", "text": "2026년 결혼 예정 고객", "attributes": { "who": "신혼부부", "requirement": "2026년 결혼 예정" } },
+        { "class": "benefit", "text": "설치비 30만 원 지원", "attributes": { "amount_krw": 300000, "kind": "기타" } },
+        { "class": "condition", "text": "매장 상담 후 당월 내 계약", "attributes": { "requirement": "상담 후 당월 계약" } },
+        { "class": "caveat", "text": "예산 소진 시 조기 종료", "attributes": { "reason": "예산 소진" } }
+      ]
+    }
+  ]
+}

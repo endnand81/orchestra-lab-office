@@ -1,0 +1,16 @@
+{
+  "_note": "예시 문장은 추출 형식을 보여주기 위한 가상의 문장입니다. 실제 고객·매장 데이터가 아닙니다.",
+  "examples": [
+    {
+      "text": "삼성 비스포크 냉장고 RF85B9001AP는 870L 대용량입니다. 정가 2,490,000원, 행사가 1,890,000원입니다. 12/1~12/31 구매 시 상품권 10만 원을 드립니다. 단, 카드 결제 시에만 적용됩니다.",
+      "extractions": [
+        { "class": "product", "text": "비스포크 냉장고 RF85B9001AP", "attributes": { "category": "냉장고", "model_code": "RF85B9001AP" } },
+        { "class": "spec", "text": "870L", "attributes": { "metric": "용량", "value": 870, "unit": "L" } },
+        { "class": "price", "text": "2,490,000원", "attributes": { "amount_krw": 2490000, "price_type": "정가" } },
+        { "class": "price", "text": "1,890,000원", "attributes": { "amount_krw": 1890000, "price_type": "판매가" } },
+        { "class": "promotion", "text": "12/1~12/31 구매 시 상품권 10만 원", "attributes": { "period": "12/1~12/31", "benefit": "상품권 10만 원", "condition": "구매" } },
+        { "class": "caveat", "text": "카드 결제 시에만 적용됩니다", "attributes": { "reason": "카드 결제 조건" } }
+      ]
+    }
+  ]
+}
