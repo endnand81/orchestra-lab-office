@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>가전 구독 vs 일시불 총액 계산기</title>
+<style>
+:root{color-scheme:light dark}body{font-family:system-ui,-apple-system,'Malgun Gothic',sans-serif;margin:0;padding:24px;line-height:1.55}
+main{max-width:640px;margin:auto}h1{font-size:26px;margin:0 0 6px}.sub{opacity:.75;margin-bottom:20px}
+label{display:block;margin:14px 0 4px;font-weight:600}input{width:100%;box-sizing:border-box;padding:12px;font-size:17px;border:1px solid #999;border-radius:10px}
+.card{border:1px solid #8884;border-radius:14px;padding:18px;margin-top:22px}.big{font-size:22px;font-weight:800}
+.win{color:#1d4ed8}small{opacity:.7}button{margin-top:16px;padding:12px 18px;border:0;border-radius:10px;background:#1d4ed8;color:#fff;font-size:16px;cursor:pointer}
+</style></head><body><main>
+<h1>가전 구독 vs 일시불, 총액으로 비교</h1>
+<p class="sub">구독이 이득인지, 일시불이 이득인지 총액으로 바로 비교해 보세요. 아래 숫자는 예시이니 실제 견적 숫자로 바꿔 보세요.</p>
+<label>일시불 가격 (원)</label><input id="cash" type="number" value="2000000" min="0">
+<label>구독 월 요금 (원)</label><input id="monthly" type="number" value="49900" min="0">
+<label>구독 기간 (개월)</label><input id="months" type="number" value="60" min="1">
+<label>기간 중 받는 혜택·케어의 체감 가치 (원, 선택)</label><input id="benefit" type="number" value="300000" min="0">
+<div class="card" id="out"></div>
+<button onclick="copyResult()">결과 문장 복사하기</button>
+<p><small>혜택 가치는 본인이 느끼는 값으로 넣는 칸입니다. 실제 계약 조건·중도해지·소유권 이전 여부는 견적서로 확인해야 합니다.</small></p>
+</main><script>
+const fmt=n=>Math.round(n).toLocaleString('ko-KR')+'원';
+let summary='';
+function calc(){
+ const cash=+document.getElementById('cash').value||0, m=+document.getElementById('monthly').value||0,
+ mo=Math.max(1,+document.getElementById('months').value||1), ben=+document.getElementById('benefit').value||0;
+ const sub=m*mo, eff=sub-ben, diff=eff-cash;
+ const verdict=diff<0?`혜택까지 반영하면 구독이 ${fmt(-diff)} 저렴합니다.`:diff>0?`혜택까지 반영해도 구독이 ${fmt(diff)} 더 듭니다.`:'혜택까지 반영하면 총액이 같습니다.';
+ summary=`일시불 ${fmt(cash)} vs 구독 ${fmt(m)}×${mo}개월=${fmt(sub)} (혜택 ${fmt(ben)} 반영 시 ${fmt(eff)}). ${verdict}`;
+ document.getElementById('out').innerHTML=
+  `<div>구독 총액 <span class="big">${fmt(sub)}</span></div>
+   <div>혜택 반영 총액 <span class="big">${fmt(eff)}</span></div>
+   <div>일시불과의 차이 <span class="big win">${diff===0?'0원':fmt(Math.abs(diff))+(diff<0?' 저렴':' 더 비쌈')}</span></div>
+   <p>${verdict}</p><p><small>월 요금이 일시불을 넘어서는 시점: ${m>0?Math.ceil(cash/m)+'개월째':'—'}</small></p>`;
+}
+document.querySelectorAll('input').forEach(i=>i.addEventListener('input',calc));calc();
+async function copyResult(){try{await navigator.clipboard.writeText(summary);alert('복사했습니다.');}catch(e){prompt('아래 문장을 복사하세요',summary);}}
+</script></body></html>
