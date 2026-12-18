@@ -93,6 +93,7 @@
 | [`DESIGN.md`](DESIGN.md) | 디자인 단일 기준서 — 실제 색·활자·간격·컴포넌트·반응형·접근성 값 |
 | [`.agents/skills/office-update-check/`](.agents/skills/office-update-check/SKILL.md) | 오피스 수정·배포 전 체크리스트(캐시 버스팅, 좌표, 390px, 개인정보) |
 | [`.agents/skills/plan-and-verify/`](.agents/skills/plan-and-verify/SKILL.md) | 계획(Elephant)과 문맥 없는 독립 검증(Goldfish) 분리 규칙 + [`docs/plan-verify-template.md`](docs/plan-verify-template.md) |
+| [`.agents/skills/korean-prose-qa/`](.agents/skills/korean-prose-qa/SKILL.md) | 한국어 산문 발행 전 점검 — AI 티·번역투·이중 피동·문체 혼용·줄표 |
 | [`tools/langextract/`](tools/langextract/README.md) | 가전 스펙·판촉 안내·뉴스 → 구조화 JSON 추출 도구(원문 대조로 환각 차단) |
 
 스킬은 [Agent Skills](https://agentskills.io/specification) 형식(`SKILL.md` + YAML frontmatter)입니다. 안티그래비티·제미나이·클로드 코드 등이 `.agents/skills/`를 그대로 읽습니다.

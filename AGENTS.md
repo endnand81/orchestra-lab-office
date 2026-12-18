@@ -18,7 +18,8 @@
 2. **`DESIGN.md`** — 색·활자·간격·컴포넌트·반응형·접근성의 단일 기준. 화면을 고치기 전에 반드시 읽습니다.
 3. **`.agents/skills/office-update-check/SKILL.md`** — 수정·검증 체크리스트
 4. **`.agents/skills/plan-and-verify/SKILL.md`** — 계획(Plan)과 독립 검증(Verify) 분리 규칙 + **완료 조건·정지 규칙·검토자 분리**(5~7장)
-5. 작업이 텍스트 → 구조화 JSON 추출이면 **`tools/langextract/README.md`**
+5. **`.agents/skills/korean-prose-qa/SKILL.md`** — 한국어 산문 점검(AI 티·번역투·이중 피동·줄표)
+6. 작업이 텍스트 → 구조화 JSON 추출이면 **`tools/langextract/README.md`**
 
 ## 절대 하지 않는 것
 
@@ -73,5 +74,6 @@ python3 -m http.server 8000     # http://localhost:8000
 | --- | --- |
 | `office-update-check` | 오피스·웹앱 화면을 고치거나 배포 전 확인할 때 |
 | `plan-and-verify` | 계획과 검증을 분리해야 하는 작업(구조 변경, 새 구역·캐릭터, 대규모 리팩터) |
+| `korean-prose-qa` | 한국어 문서·PR·이슈·화면 문구를 쓰거나 고친 뒤 발행 전 점검(이중 피동·번역투·문체 혼용·줄표) |
 
 스킬은 [Agent Skills](https://agentskills.io/specification) 형식입니다. `SKILL.md` 앞 YAML의 `name`은 폴더 이름과 같아야 합니다.
