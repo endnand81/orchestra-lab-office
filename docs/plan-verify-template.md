@@ -113,6 +113,8 @@
 - [ ] 콘솔 `ERR:` 없음
 - [ ] `?v=` 두 값 일치
 - [ ] 한국어 산문 점검(`korean-prose-qa`): 줄표(`—`/`–`) 0건(표 구분자 제외) · 이중 피동 0건 · 합니다체/해요체 혼용 0건 · `grep` 결과 0건
+- [ ] 디자인 QA(`design-qa`): `impeccable detect --json --no-config <HTML>` findings 0건(또는 사유 기록) · 본문 대비 4.5:1 이상 · 상단 룰 카드 `border-radius: 0`
+- [ ] 릴스 QA(`reels-qa`, 릴스·모션 산출물이 있을 때): 6줄 O — 1080×1920 · 디코딩 프레임 수 · 음량 · 세이프존 실측
 
 증거로 남길 파일: `verify/<이름>.png`
 
