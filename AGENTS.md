@@ -20,7 +20,7 @@
 4. **`.agents/skills/plan-and-verify/SKILL.md`** — 계획(Plan)과 독립 검증(Verify) 분리 규칙 + **완료 조건·정지 규칙·검토자 분리**(5~7장)
 5. **`.agents/skills/korean-prose-qa/SKILL.md`** — 한국어 산문 점검(AI 티·번역투·이중 피동·줄표)
 6. **`.agents/skills/design-qa/SKILL.md`** — HTML 디자인 QA(저대비·강조 테두리+둥근 모서리·활자 단계, `impeccable` 탐지기)
-7. **`.agents/skills/reels-qa/SKILL.md`** — 릴스 발행 전 6줄(첫 2초·음소거·느린 구간·음량·프레임·세이프존 실측)
+7. **`.agents/skills/reels-qa/SKILL.md`** — 릴스 발행 전 6줄(첫 2초·음소거·느린 구간·음량·프레임·세이프존 실측)과 모션형 전환 기준(원화 줌/패닝·컷 전환, 텍스트 카드 고정)
 8. 작업이 텍스트 → 구조화 JSON 추출이면 **`tools/langextract/README.md`**
 
 ## 절대 하지 않는 것
@@ -78,6 +78,6 @@ python3 -m http.server 8000     # http://localhost:8000
 | `plan-and-verify` | 계획과 검증을 분리해야 하는 작업(구조 변경, 새 구역·캐릭터, 대규모 리팩터) |
 | `korean-prose-qa` | 한국어 문서·PR·이슈·화면 문구를 쓰거나 고친 뒤 발행 전 점검(이중 피동·번역투·문체 혼용·줄표) |
 | `design-qa` | HTML 화면을 고치거나 배포하기 전에 저대비·테두리·활자 단계 점검(`impeccable` 탐지기) |
-| `reels-qa` | 세로형 릴스(1080×1920)를 내보낸 뒤 ffmpeg·Python 실측 6줄 점검 |
+| `reels-qa` | 세로형 릴스(1080×1920) 모션형 전환 기준과 내보낸 뒤 ffmpeg·Python 실측 6줄 점검 |
 
 스킬은 [Agent Skills](https://agentskills.io/specification) 형식입니다. `SKILL.md` 앞 YAML의 `name`은 폴더 이름과 같아야 합니다.
